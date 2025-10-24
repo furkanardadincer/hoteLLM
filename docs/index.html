@@ -1,0 +1,69 @@
+cd $env:USERPROFILE\dev\hoteLLM
+
+mkdir docs -Force | Out-Null
+
+@'
+<!doctype html>
+<meta charset="utf-8"/>
+<title>hoteLLM – App Preview</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 16px;line-height:1.6}
+ .card{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:16px 0;background:#fff}
+ .muted{color:#6b7280}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ @media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+
+<h1>hoteLLM – Antalya Otel Asistanı (Preview)</h1>
+<p class="muted">Bu sayfa, TripAdvisor Content API başvurusu için uygulamanın veriyi nasıl göstereceğini örneklemek amacıyla hazırlanmıştır.</p>
+
+<div class="card">
+  <h2>TripAdvisor verisinin kullanımı</h2>
+  <ul>
+    <li>Kaynak: TripAdvisor Content API (otel detayları + sınırlı sayıda en yeni yorum).</li>
+    <li>Görüntüleme: TripAdvisor display/atıf kurallarına uygun logo &amp; “bubble rating” ile gösterim.</li>
+    <li>Veri yalnızca uygulama içinde görüntülenir; toplu yeniden dağıtım yapılmaz.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Örnek kart (statik)</h2>
+  <div class="grid">
+    <div>
+      <h3>Örnek Otel Adı</h3>
+      <p>Adres: Konyaaltı, Antalya</p>
+      <p>
+        <!-- Buraya API'den alınan bubble rating görseli/asset gelecektir -->
+        <img src="https://via.placeholder.com/120x24?text=Bubble+Rating" alt="Tripadvisor puanı 4.5/5">
+        <br><small class="muted">3.248 değerlendirme – TripAdvisor</small>
+      </p>
+      <p>Olanaklar: Kahvaltı ✓ · Plaj · Havuz · Spa</p>
+      <p><a href="#" aria-disabled="true">TripAdvisor sayfası (örnek)</a></p>
+    </div>
+    <div>
+      <b>Son yorum özeti:</b>
+      <p class="muted">Plajı geniş, kahvaltı çeşitli; personel yardımsever.</p>
+      <blockquote>“Konum harika, odalar temiz. Aile tatili için ideal.”</blockquote>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>İletişim</h2>
+  <p>E-posta: <a href="mailto:furkanardadincer1@gmail.com">furkanardadincer1@gmail.com</a></p>
+</div>
+
+<p class="muted">© hoteLLM — TripAdvisor içerikleri ve marka unsurları TripAdvisor LLC’ye aittir.</p>
+'@ | Set-Content -Encoding UTF8 .\docs\index.html
+
+@'
+<!doctype html><meta charset="utf-8"/>
+<title>Gizlilik</title>
+<h1>Gizlilik</h1>
+<p>hoteLLM, kullanıcı verilerini yalnızca hizmeti sunmak için işler; TripAdvisor içerikleri, TripAdvisor
+görüntüleme kurallarına uygun biçimde gösterilir ve yeniden dağıtılmaz.</p>
+'@ | Set-Content -Encoding UTF8 .\docs\privacy.html
+
+git add docs
+git commit -m "chore: add GitHub Pages preview under docs/"
+git push
