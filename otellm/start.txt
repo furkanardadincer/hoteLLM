@@ -1,0 +1,82 @@
+CUDA_VISIBLE_DEVICES=0 python finetune.py
+
+
+-----------------v9-----------------------------------
+python /mnt/c/Users/user/dev/hoteLLM/otellm/11_rag_chat_test_prepared_v9.py \ 
+ --prepared-dir /mnt/c/Users/user/dev/hoteLLM/prepared
+
+python /mnt/c/Users/user/dev/hoteLLM/otellm/11_rag_chat_test_prepared_v9.py \
+  --prepared-dir /mnt/c/Users/user/dev/hoteLLM/prepared \
+  --auto-test all
+
+
+
+Sanal ortamı aktif et
+# Proje köküne git
+cd /mnt/c/Users/user/dev/hoteLLM
+
+# Venv'i aktif et
+source ~/venvs/hotellm/bin/activate
+
+İstersen GPU’yu da kontrol et:
+
+python - << 'PY'
+import torch
+print("cuda available:", torch.cuda.is_available())
+if torch.cuda.is_available():
+    print("device:", torch.cuda.get_device_name(0))
+    print("torch.version.cuda:", torch.version.cuda)
+PY
+
+Çıktı şöyleyse her şey yolunda:
+
+cuda available: True
+device: NVIDIA ...
+torch.version.cuda: 12.1  (örneğin)
+
+2. Fine-tuning’i çalıştır (finetune.py)
+
+Senin dosya yapına göre finetune şu path’te:
+/mnt/c/Users/user/dev/hoteLLM/otellm/finetune.py
+
+Komut:
+cd /mnt/c/Users/user/dev/hoteLLM/otellm
+python finetune.py
+
+
+3. Test / inference’i çalıştır (test.py)
+
+cd /mnt/c/Users/user/dev/hoteLLM/otellm
+python test.py
+
+
+4. Benchmark modunu çalıştırmak istersen
+
+cd /mnt/c/Users/user/dev/hoteLLM/otellm
+python test.py benchmark
+
+Bu da birkaç sabit soruyla performans test ediyor.
+
+
+
+finetune
+# ============================================================
+# KONFIGURASYON
+# ============================================================
+
+HOTELS_PATH = r"/mnt/c/Users/user/dev/hoteLLM/tripadvisor_hotels/detailed_hotels"
+OUTPUT_DIR = r"/mnt/c/Users/user/dev/hoteLLM/hotel_llm_model4"
+TRAINING_DATA_FILE = r"/mnt/c/Users/user/dev/hoteLLM/hotel_training_data.json"
+
+test 
+
+HOTELS_JSON_DIR = r"/mnt/c/Users/user/dev/hoteLLM/tripadvisor_hotels/detailed_hotels"
+PEFT_MODEL_PATH = r"/mnt/c/Users/user/dev/hoteLLM/hotel_llm_model4"
+BASE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+
+
+python 11_rag_chat_test.py \
+  --prepared-dir /mnt/c/Users/user/dev/hoteLLM/prepared \
+  --embed-model intfloat/multilingual-e5-base \
+  --base-model meta-llama/Llama-3.1-8B-Instruct \
+  --use-llm

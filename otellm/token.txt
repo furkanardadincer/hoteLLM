@@ -1,0 +1,11 @@
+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
+
+finetune
+HOTELS_PATH = r"/mnt/c/Users/user/dev/hoteLLM/tripadvisor_hotels/detailed_hotels"
+OUTPUT_DIR = r"/mnt/c/Users/user/dev/hoteLLM/hotel_llm_model"
+TRAINING_DATA_FILE = r"/mnt/c/Users/user/dev/hoteLLM/hotel_training_data.json"
+
+test
+HOTELS_JSON_DIR = r"/mnt/c/Users/user/dev/hoteLLM/tripadvisor_hotels/detailed_hotels"
+PEFT_MODEL_PATH = r"/mnt/c/Users/user/dev/hoteLLM/hotel_llm_model"
+BASE_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
